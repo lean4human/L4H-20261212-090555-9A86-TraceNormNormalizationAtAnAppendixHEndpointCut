@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inclusive scale threshold is justified by increasing the eventual bound, and the mesh upper endpoint one belongs to the source range.",
+      "clause": "uniform-depth",
+      "conclusion": "For each allowed combination of scale, mesh and depth the remaining target asks for an actual edge and its normalized cost.",
+      "definitions": "The two natural floors use natural logarithms, and the scale threshold can be enlarged above two where the real floor arguments are nonnegative.",
+      "dependencies": "The later written answer identifies both depth conventions and their uniform large scale regime in paragraph 214.",
+      "hypotheses": "The scale lies at or above its threshold. The mesh is strictly positive and may equal one.",
+      "nonvacuity": "Both depth formulas give natural grid lengths for large scale, and the source checks the terminal edge for either depth.",
+      "quantifiers": "The existential real scale threshold precedes the universal scale, mesh and natural depth. Every depth satisfying either formula is covered.",
+      "scope_and_credit": "Both conventions support the actual endpoint verification asked by loning in the third checklist item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the selected edge is included. The strict inequality at the next edge disambiguates ties with the threshold.",
+      "clause": "actual-edge",
+      "conclusion": "The pair of inequalities at successive indices identifies the last edge at or above the required threshold.",
+      "definitions": "The edge is the real exponential of minus half the index times the mesh. The threshold uses the square root of the natural logarithm of Euler’s number times the scale, divided by the scale.",
+      "dependencies": "The edge exponential is defined in the frozen Lean file. Paragraph 214 of the written answer gives the threshold and endpoint comparisons.",
+      "hypotheses": "Positive mesh makes the ordinary edges strictly decreasing. The chosen edge meets the tenfold threshold and the following edge is strictly below it.",
+      "nonvacuity": "The first and last grid edges fall on opposite sides of the threshold for large scale under either depth convention.",
+      "quantifiers": "A natural index strictly below the chosen depth is selected for every allowed input. Its successor is an ordinary edge.",
+      "scope_and_credit": "The geometric witness refers to the finite window endpoint discard edge verified by loning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both intervals have positive length. Open and closed choices at single endpoints agree for Lebesgue kernel operators.",
+      "clause": "endpoint-lengths",
+      "conclusion": "The lengths fill the half window and the left interval therefore ends at the remaining length where the cut is made.",
+      "definitions": "Multiply the squared selected edge and its complement by one quarter of the scale to get the two lengths.",
+      "dependencies": "The length formulas and their ordering are given in the written answer in lines 214 to 217.",
+      "hypotheses": "The large scale crossing provides a positive short length at most the remainder, as recorded in the target conjunction.",
+      "nonvacuity": "The written answer bounds the short length between positive logarithmic multiples while the long length is asymptotic to a quarter scale.",
+      "quantifiers": "The short endpoint length and remaining length are determined by the selected ordinary edge for each admissible scale and mesh.",
+      "scope_and_credit": "These are the lengths for the endpoint cut in the third checklist item. The later cost asymptotics are an application.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the cut and the half window endpoints the indicators vanish. These values do not affect the Lebesgue operator.",
+      "clause": "removed-kernel",
+      "conclusion": "Their sum gives precisely the two off diagonal blocks removed in one binary cut of the reference state.",
+      "definitions": "The inverse has real part one in the denominator and subtracts the imaginary unit times the output minus input. The real coefficient is twice the reciprocal scale.",
+      "dependencies": "The fixed answer supplies kernel scaling in lines 189 to 204 and the two block description in lines 206 to 212.",
+      "hypotheses": "The kernel is restricted to the two opposite open rectangles of the positive half window determined by the selected cut.",
+      "nonvacuity": "Positive side lengths support both blocks, and the denominator with real part one is nonzero throughout the rectangles.",
+      "quantifiers": "For the given scale and cut coordinate the kernel has a value at each pair of real output and input coordinates.",
+      "scope_and_credit": "This is the single cut of the scaled reference state used in the answer to the third item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero extension by open rectangles omits only endpoint coordinates and adds zero singular values.",
+      "clause": "oriented-corner",
+      "conclusion": "Translation of the right output and reflection of the left input yield the corner in the stated orientation.",
+      "definitions": "The corner takes shift one, finite long input and short output. Its reciprocal denominator uses the sum of the two nonnegative distances.",
+      "dependencies": "The source defines the zero extended rectangle at lines 5 to 11 and its coordinate identification at line 206.",
+      "hypotheses": "The short endpoint interval lies to the right of the remaining interval and both have finite positive length.",
+      "nonvacuity": "The source gives a trace class corner for finite short length, in particular for the positive finite lengths selected here.",
+      "quantifiers": "The existential operators depend on the admissible scale, depth and chosen edge. Their representations hold on the common Hilbert space.",
+      "scope_and_credit": "The frozen corner is the normalized one in the endpoint answer by loning. The larger family of corner estimates has its own checklist items.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lebesgue integrals ignore representatives changed only on null sets, including the cut and interval endpoints.",
+      "clause": "kernel-pairing",
+      "conclusion": "The pairing identifies the bounded operator on the common space and agrees with restriction on input and extension by zero on output.",
+      "definitions": "The inner integral applies the kernel to the input and the outer integral pairs with the complex conjugate of the test output.",
+      "dependencies": "The source fixes second argument linearity in line 11, square integrable kernels in line 52 and the identification by pairing in line 88.",
+      "hypotheses": "For the kernels used in the target the intervals are finite and the squared modulus is integrable on the supporting rectangles.",
+      "nonvacuity": "The source identifies the action of the nonempty rectangular kernel by its integral pairing. The two finite blocks likewise have bounded kernel actions.",
+      "quantifiers": "Representation quantifies over every input and test output on the complex Lebesgue square integrable space.",
+      "scope_and_credit": "The revised Hilbert abbreviation names the same Lebesgue space used by the original operator proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family contributes zero. Extending the operators by zero leaves the nonzero singular values intact.",
+      "clause": "trace-class",
+      "conclusion": "The resulting functional measures the full trace norm for each operator in the equality at the cut.",
+      "definitions": "Trace class is boundedness above of the finite absolute coefficient sums, whose supremum recovers the sum of singular values.",
+      "dependencies": "The proof identifies the full norm in line 11, proves the rectangular trace class property in lines 62 to 88 and treats the two blocks in lines 206 to 212.",
+      "hypotheses": "Both representing operators are required to be trace class in the conclusion, which ensures finite real suprema.",
+      "nonvacuity": "The rectangular operator is trace class by the fixed written proof, and the removed operator consists of two scaled copies related by adjunction.",
+      "quantifiers": "The defining sums range over each natural size and all pairs of orthonormal input and output families of that size.",
+      "scope_and_credit": "The definition captures the full norm specified by loning for the actual cut, including every singular value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The general written calculation covers zero side length as a zero operator. At the actual selected edge both sides are positive.",
+      "clause": "full-trace-norm",
+      "conclusion": "The norm of the two block deletion is four divided by the scale times the full norm of the shift one rectangular corner.",
+      "definitions": "The removed operator is the sum of the opposing blocks. Its corner has finite long input and short endpoint output.",
+      "dependencies": "Under the coordinate isometries the square of the unscaled block operator is diagonal with the two adjoint products, as in lines 206 to 212.",
+      "hypotheses": "Both operators have finite trace norm and the positive scale makes the kernel coefficient positive.",
+      "nonvacuity": "The actual crossing and the integral representation supply the geometric and operator witnesses used by the written result.",
+      "quantifiers": "The equality holds for the two represented trace class operators at the selected edge for every permitted scale, mesh and depth.",
+      "scope_and_credit": "The identity is the mathematical part of the third request and credits the subsequent written proof by loning.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56457ddb5843262f8da82b7963bba0983ecbb0d5b270515628af2793df6f3a04",
+  "repository": "lean4human/L4H-20261212-090555-9A86-TraceNormNormalizationAtAnAppendixHEndpointCut",
+  "reviewer_operation": "site-review-QFwnZ5W01dJMC14AehSQTWloafci_3MJM8nwwNSI7d0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph and third checklist item of the original issue ask for the full trace norm at the actual Appendix H endpoint cut. The frozen text and Lean cover the common large scale threshold for both floors, the successive edge crossing, the two side lengths, the represented corner and deleted kernel, and the exact two block norm identity. The subsequent answer supplies the model and trace class property as well as the normalization and the endpoint geometry. The other checklist items have independent coordinates.",
+  "source_digest": "42a76265869a63441a36d8cb77b81577d6b699f4603d5b7da1553342cb80d0a9",
+  "target_id": "proposition"
+}
