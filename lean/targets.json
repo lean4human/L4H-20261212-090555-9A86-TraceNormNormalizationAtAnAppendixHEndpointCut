@@ -31,11 +31,11 @@
         "locator": "Third checklist item, the mathematical verification at an actual Appendix H endpoint cut. 核对清单第三项，在附录 H 的实际端点切割处验证归一化。",
         "path": "README.md",
         "prior_credit": "loning supplied the subsequent written proof in the same issue thread. True cell-edge cuts in Omega Unification Appendix H, from the scaling of the reference kernel through the endpoint discard estimate. loning 在同一议题的后续评论中给出了书面证明。欧米伽统一附录 H 的实际格边切割一节，从参考核的坐标缩放到实际端点舍弃边的估计。",
-        "revision": "a0c48ff149eb65386e022534c27dd68a40cf9174",
-        "sha256": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4"
+        "revision": "aa7f09b253d2013fff98c84c11bd3d0ce81edb62",
+        "sha256": "42a76265869a63441a36d8cb77b81577d6b699f4603d5b7da1553342cb80d0a9"
       },
       "state": "preparing",
-      "target_digest": "5b302bcf64522519fe6de122ce67b0cccafd0ca5f567f3d438af94aefd8838c9"
+      "target_digest": "810c84f804ecb6983f3bdd3f495fd9a79f4e068f3603d0f9b58e658deb35b02e"
     }
   }
 }
