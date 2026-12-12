@@ -24,6 +24,30 @@
           "value": "它确定有限窗口构造所选端点格边上两个互为伴随的块产生的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The chosen edge may equal the threshold and its successor is strictly below it. Both cut intervals have positive finite lengths. The omitted rectangle endpoints are Lebesgue null.",
+        "correspondence": {
+          "conclusion": "At the selected edge both kernel operators are trace class and the norm of the sum of the two removed blocks is four divided by the scale times the normalized corner norm.",
+          "correspondence": "At the cut, translation on output and reflection on input identify the short by long corner. Hermitian symmetry of the scaled kernel gives its adjoint on the other rectangle.",
+          "definitions": "The Hilbert space uses complex Lebesgue square integrable functions. The rectangular kernels are extended by zero and the selected corner has short output and long input.",
+          "hypotheses": "A single lower threshold for the scale works for every positive grid step at most one and for every depth satisfying either of the two floor formulas.",
+          "reviewer": "site-review-QFwnZ5W01dJMC14AehSQTWloafci_3MJM8nwwNSI7d0",
+          "scope": "This is the normalization requested in the third checklist item. The original issue separately asks for the rectangular logarithmic law, half line limit, thin side law and first relative correction.",
+          "source_statement": "The opening paragraph and third checklist item of Books issue 10057 ask for the exact full trace norm of the actual endpoint cut in Appendix H."
+        },
+        "dependencies": "The fixed written answer supplies kernel scaling, trace class of the rectangle, the adjoint block identity and the actual edge. The Lean target defines the operators by their kernel pairing using Mathlib.",
+        "domains": "Scale and mesh range over the reals and the depth and edge indices range over the naturals. The operators are complex linear bounded operators on the common Lebesgue space.",
+        "evidence": {
+          "audit_sha256": "ee0edd69d5ee7956b1595254d2047d86b66f7a604435bf894358581bc08636b3",
+          "owner_pull_request": 2,
+          "proposal_sha256": "56457ddb5843262f8da82b7963bba0983ecbb0d5b270515628af2793df6f3a04"
+        },
+        "nonvacuity": "For sufficiently large scale the center edge is above the threshold and the final ordinary edge is below it under both floors. The source gives positive short length and orders the two lengths.",
+        "preparer": "site-publication-aa7f09b253d2013fff98c84c11bd3d0ce81edb62",
+        "reviewer": "site-review-QFwnZ5W01dJMC14AehSQTWloafci_3MJM8nwwNSI7d0",
+        "source_sha256": "42a76265869a63441a36d8cb77b81577d6b699f4603d5b7da1553342cb80d0a9",
+        "target_digest": "810c84f804ecb6983f3bdd3f495fd9a79f4e068f3603d0f9b58e658deb35b02e"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "aa7f09b253d2013fff98c84c11bd3d0ce81edb62",
         "sha256": "42a76265869a63441a36d8cb77b81577d6b699f4603d5b7da1553342cb80d0a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "810c84f804ecb6983f3bdd3f495fd9a79f4e068f3603d0f9b58e658deb35b02e"
     }
   }
