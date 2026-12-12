@@ -3,7 +3,7 @@ import Mathlib
 open MeasureTheory Set Filter
 open scoped BigOperators ENNReal
 
-abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)
+noncomputable abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)
 
 abbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert
 
