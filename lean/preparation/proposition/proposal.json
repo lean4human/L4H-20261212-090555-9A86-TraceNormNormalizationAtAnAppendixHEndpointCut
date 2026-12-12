@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $0<\\ell\\le 1$ and let $n$ be either $\\lfloor(\\log A-\\log 2)/\\ell\\rfloor$ or $\\lfloor\\log A/\\ell\\rfloor$.",
+      "id": "uniform-depth",
+      "lean_fragment": "  ∃ A₀ : ℝ, 1 < A₀ ∧\n    ∀ (A ell : ℝ) (n : ℕ), A₀ ≤ A → 0 < ell → ell ≤ 1 →\n      (n = ⌊(Real.log A - Real.log 2) / ell⌋₊ ∨ n = ⌊Real.log A / ell⌋₊) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $z_j=e^{-j\\ell/2}$ and $h=\\sqrt{\\log(eA)/A}$. For sufficiently large $A$, choose the last ordinary edge satisfying $z_*\\ge 10h$.",
+      "id": "actual-edge",
+      "lean_fragment": "      ∃ j : ℕ, j < n ∧\n        (let h := Real.sqrt (Real.log (Real.exp 1 * A) / A)\n         let edge := cauchyEndpointEdge ell j\n         let m := A * edge ^ 2 / 4\n         let M := A * (1 - edge ^ 2) / 4\n         10 * h ≤ edge ∧ cauchyEndpointEdge ell (j + 1) < 10 * h ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its endpoint side has length $m=Az_*^2/4$ and the remainder has length $M=A(1-z_*^2)/4$.",
+      "id": "endpoint-lengths",
+      "lean_fragment": "         let m := A * edge ^ 2 / 4\n         let M := A * (1 - edge ^ 2) / 4\n         10 * h ≤ edge ∧ cauchyEndpointEdge ell (j + 1) < 10 * h ∧\n           0 < m ∧ m ≤ M ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the scaled coordinate on a half-window $(0,A/4)$, the Appendix H reference kernel is $(2/A)[1-i(t-t')]^{-1}$.",
+      "id": "removed-kernel",
+      "lean_fragment": "noncomputable def cauchyEndpointCutKernel (A c : ℝ) : ℝ → ℝ → ℂ :=\n  fun x y =>\n    let K : ℝ → ℝ → ℂ := fun u v =>\n      ((2 / A : ℝ) : ℂ) * (1 - Complex.I * ((u : ℂ) - (v : ℂ)))⁻¹\n    cauchyOnRectangle (Ioo c (A / 4)) (Ioo 0 c) K x y +\n      cauchyOnRectangle (Ioo 0 c) (Ioo c (A / 4)) K x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $C_{1,m,M}$ has kernel $[1-i(u+v)]^{-1}$ on $(0,m)\\times(0,M)$.",
+      "id": "oriented-corner",
+      "lean_fragment": "           ∃ T C : CauchyCornerOperator,\n             cauchyRepresents (cauchyEndpointCutKernel A M) T ∧\n               cauchyRepresents (cauchyCornerKernel 1 m (some M) true) C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Verify that the selected endpoint cut, at $t=M$, has full trace-norm cost $(4/A)\\|C_{1,m,M}\\|_1$, where $C_{1,m,M}$ has kernel $[1-i(u+v)]^{-1}$ on $(0,m)\\times(0,M)$. Here the cost is the full trace norm of the two deleted off-diagonal blocks.",
+      "id": "full-trace-norm",
+      "lean_fragment": "           ∃ T C : CauchyCornerOperator,\n             cauchyRepresents (cauchyEndpointCutKernel A M) T ∧\n               cauchyRepresents (cauchyCornerKernel 1 m (some M) true) C ∧\n               cauchyIsTraceClass T ∧ cauchyIsTraceClass C ∧\n               cauchyFullTraceNorm T = (4 / A) * cauchyFullTraceNorm C)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a0c48ff149eb65386e022534c27dd68a40cf9174",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies the actual edge under either depth convention, represents the corner and the deletion, and states that the full trace norm of the deletion is four divided by the scale times that of the normalized corner.",
+      "credit": "The original normalization check is by loning, who asked for it in the third checklist item of Trureturing Books issue 10057. The same author supplied the written answer in the section on true cell-edge cuts in Appendix H.",
+      "motivation": "The finite-window construction discards the endpoint portion of a half-window at a selected cell edge. The full trace norm of the deletion determines the normalization of that step.",
+      "statement": "Verify that the selected endpoint cut, at $t=M$, has full trace-norm cost $(4/A)\\|C_{1,m,M}\\|_1$, where $C_{1,m,M}$ has kernel $[1-i(u+v)]^{-1}$ on $(0,m)\\times(0,M)$. Here the cost is the full trace norm of the two deleted off-diagonal blocks.",
+      "title": "Full trace-norm normalization at an Appendix H endpoint cut"
+    },
+    "zh": {
+      "contribution": "目标在两种格深取整约定下确定实际端点格边，刻画归一化的柯西角算子与切割删去的参考态算子，并断言后者的完整迹范数等于前者乘以四除以尺度参数。",
+      "credit": "loning 在 Trureturing Books 第 10057 号议题第三项要求核对端点切割的归一化，并在同一议题的后续书面解答中给出参考核的缩放、两个伴随块的范数恒等式和实际端点格边的选取。",
+      "motivation": "有限窗口构造在选定的普通格边处舍去半窗口靠端点的部分。计算删去算子的完整迹范数，可以确定这一步的归一化系数。",
+      "statement": "验证在 $t=M$ 的这一端点切割的完整迹范数代价为 $(4/A)\\|C_{1,m,M}\\|_1$，其中 $C_{1,m,M}$ 在 $(0,m)\\times(0,M)$ 上的核为 $[1-i(u+v)]^{-1}$。代价指删除的两个非对角块合在一起的完整迹范数。",
+      "title": "附录 H 实际端点切割的完整迹范数归一化"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090555-9A86-TraceNormNormalizationAtAnAppendixHEndpointCut",
+  "review_scope": {
+    "boundary_cases": "The threshold allows equality at the selected edge and requires strict inequality at the next edge. All rectangle endpoints are omitted and have zero measure.",
+    "correspondence": {
+      "conclusion": "The combined full trace norm of the two blocks removed at the actual endpoint edge equals four divided by the scale times the full trace norm of the normalized rectangular corner.",
+      "correspondence": "The edge geometry places the cut at the length of the center side. Translation and reflection give the sum in the corner denominator. Hermitian symmetry gives the adjoint block.",
+      "definitions": "The frozen operators use complex Lebesgue square integrable functions. Open rectangles specify the zero-extended kernels and the corner has short output and long input.",
+      "hypotheses": "The scale is sufficiently large, the mesh parameter is positive and at most one, and either depth convention may determine the ordinary edges.",
+      "reviewer": "site-review-43PN-a8hW5ZY8QrhpHH3a1DCXU8IG78jwAcDXH6PJq0",
+      "scope": "The exact normalization is the mathematical request in the third checklist item. The first two items ask for rectangular asymptotic laws and a limit with their own source coordinates.",
+      "source_statement": "The opening paragraph and third checklist item of the original issue specify the corner, the full trace-norm factor and the request to verify it at the actual Appendix H endpoint cut."
+    },
+    "dependencies": "The written proof supplies the scaled kernel, its identification on the half-window and the adjoint block calculation. The target uses Mathlib and defines its kernel pairing and full trace norm.",
+    "domains": "The scale and mesh are real, the depth and edge index are natural, and the operators act on complex Lebesgue square integrable functions on the real line.",
+    "nonvacuity": "For large scale the first edge is above the threshold and the last is below it under both floors. Both sides of the selected cut are positive.",
+    "preparer": "site-publication-a0c48ff149eb65386e022534c27dd68a40cf9174",
+    "reviewer": "site-review-43PN-a8hW5ZY8QrhpHH3a1DCXU8IG78jwAcDXH6PJq0",
+    "source_sha256": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4",
+    "target_digest": "5b302bcf64522519fe6de122ce67b0cccafd0ca5f567f3d438af94aefd8838c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "loning"
+    ],
+    "locator": "Third checklist item, the mathematical verification at an actual Appendix H endpoint cut. 核对清单第三项，在附录 H 的实际端点切割处验证归一化。",
+    "path": "README.md",
+    "prior_credit": "loning supplied the subsequent written proof in the same issue thread. True cell-edge cuts in Omega Unification Appendix H, from the scaling of the reference kernel through the endpoint discard estimate. loning 在同一议题的后续评论中给出了书面证明。欧米伽统一附录 H 的实际格边切割一节，从参考核的坐标缩放到实际端点舍弃边的估计。",
+    "revision": "a0c48ff149eb65386e022534c27dd68a40cf9174",
+    "sha256": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4"
+  },
+  "source_digest": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4",
+  "sources": {
+    "README.md": {
+      "sha256": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set Filter\nopen scoped BigOperators ENNReal\n\nabbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g\n\ndef cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)\n\ndef cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0\n\ndef cauchyLengthAtLeast (m : ℝ) : Option ℝ → Prop\n  | some b => m ≤ b\n  | none => True\n\nnoncomputable def cauchyCornerKernel (a m : ℝ) (long : Option ℝ)\n    (shortOutput : Bool) : ℝ → ℝ → ℂ :=\n  if shortOutput then cauchyRectangleKernel a (Ioo 0 m) (cauchyLongInterval long)\n  else cauchyRectangleKernel a (cauchyLongInterval long) (Ioo 0 m)\n\nnoncomputable def cauchyEndpointEdge (ell : ℝ) (j : ℕ) : ℝ :=\n  Real.exp (-(j : ℝ) * ell / 2)\n\nnoncomputable def cauchyEndpointCutKernel (A c : ℝ) : ℝ → ℝ → ℂ :=\n  fun x y =>\n    let K : ℝ → ℝ → ℂ := fun u v =>\n      ((2 / A : ℝ) : ℂ) * (1 - Complex.I * ((u : ℂ) - (v : ℂ)))⁻¹\n    cauchyOnRectangle (Ioo c (A / 4)) (Ioo 0 c) K x y +\n      cauchyOnRectangle (Ioo 0 c) (Ioo c (A / 4)) K x y\n\ndef wishpool_target_prop : Prop :=\n  ∃ A₀ : ℝ, 1 < A₀ ∧\n    ∀ (A ell : ℝ) (n : ℕ), A₀ ≤ A → 0 < ell → ell ≤ 1 →\n      (n = ⌊(Real.log A - Real.log 2) / ell⌋₊ ∨ n = ⌊Real.log A / ell⌋₊) →\n      ∃ j : ℕ, j < n ∧\n        (let h := Real.sqrt (Real.log (Real.exp 1 * A) / A)\n         let edge := cauchyEndpointEdge ell j\n         let m := A * edge ^ 2 / 4\n         let M := A * (1 - edge ^ 2) / 4\n         10 * h ≤ edge ∧ cauchyEndpointEdge ell (j + 1) < 10 * h ∧\n           0 < m ∧ m ≤ M ∧\n           ∃ T C : CauchyCornerOperator,\n             cauchyRepresents (cauchyEndpointCutKernel A M) T ∧\n               cauchyRepresents (cauchyCornerKernel 1 m (some M) true) C ∧\n               cauchyIsTraceClass T ∧ cauchyIsTraceClass C ∧\n               cauchyFullTraceNorm T = (4 / A) * cauchyFullTraceNorm C)\n",
+    "state": "preparing",
+    "target_digest": "5b302bcf64522519fe6de122ce67b0cccafd0ca5f567f3d438af94aefd8838c9"
+  },
+  "target_id": "proposition"
+}

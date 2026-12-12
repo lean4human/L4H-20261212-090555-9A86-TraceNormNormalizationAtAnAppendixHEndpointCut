@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The mesh parameter may equal one and may approach zero from above. The scale threshold can be enlarged beyond two.",
+      "clause": "uniform-depth",
+      "conclusion": "The edge and norm conclusions are required under each of the two depth conventions.",
+      "definitions": "Both floor arguments are nonnegative at sufficiently large scale, where the natural floor equals the ordinary floor.",
+      "dependencies": "The endpoint discard paragraph states the uniform regime and supplies the two depth conventions and the range of the mesh.",
+      "hypotheses": "The scale is above a common threshold and the mesh parameter is positive and at most one.",
+      "nonvacuity": "Both floor expressions give a natural depth at large scale, so the premise can be realized under either convention.",
+      "quantifiers": "One real threshold applies to every larger real scale, every permitted mesh parameter and each natural depth satisfying either floor.",
+      "scope_and_credit": "These are the two finite-window depth conventions in the written answer to the endpoint check requested by loning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the selected edge is allowed. The successor inequality is strict and its index is within the depth.",
+      "clause": "actual-edge",
+      "conclusion": "The index precedes the final edge, its value is at or above the threshold, and its successor falls below the threshold. This characterizes the last eligible edge.",
+      "definitions": "The cited ordinary edges are indexed from zero through the depth. The frozen definition uses the same real exponential and positive square root threshold.",
+      "dependencies": "The endpoint discard paragraph supplies the threshold and the first and last edge bounds. The frozen edge definition supplies the exponential.",
+      "hypotheses": "The mesh is positive, hence the edge values strictly decrease as the natural index increases.",
+      "nonvacuity": "The source places the center edge above the threshold and the final edge below it for both floors at sufficiently large scale.",
+      "quantifiers": "An ordinary edge is chosen for every permitted scale, mesh and depth, after the common threshold is fixed.",
+      "scope_and_credit": "The selected witness identifies the actual physical edge requested in the third checklist item of the original issue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sufficiently large scale the edge gives an interior cut. The two lengths are positive and the ordering admits equality.",
+      "clause": "endpoint-lengths",
+      "conclusion": "The two lengths sum to the half-window length. The endpoint length is positive and at most the center-side length.",
+      "definitions": "The endpoint length is the half-window length multiplied by the square of the chosen edge. The remainder uses its complementary fraction.",
+      "dependencies": "The endpoint discard paragraph and its displayed bounds give the uniform geometry used to certify the ordering of lengths.",
+      "hypotheses": "The edge meets the stated threshold and has a successor below the threshold under the prescribed depth.",
+      "nonvacuity": "The source bounds the endpoint length by positive logarithmic multiples and gives a remainder asymptotic to a quarter of the scale.",
+      "quantifiers": "Both side lengths are determined from the same selected edge for every scale and mesh in range.",
+      "scope_and_credit": "These are the two sides of the actual endpoint discard edge used by loning in the book construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The masks use open intervals, with zero extension across the cut point and outside the half-window. The omitted endpoints have Lebesgue measure zero.",
+      "clause": "removed-kernel",
+      "conclusion": "The sum of the two off-diagonal restrictions is the removal operator kernel. Exchanging its two coordinates conjugates the reference kernel.",
+      "definitions": "The scaled kernel uses the output minus input coordinate difference and the prefactor two divided by the scale. The masks restrict it to the two opposite rectangles.",
+      "dependencies": "The covariance calculation in the written proof supplies the given scaled reference kernel. Its cut calculation supplies the opposite rectangles.",
+      "hypotheses": "The reference kernel is given on the half-window. The ordered positive lengths place the cut in its interior.",
+      "nonvacuity": "Both intervals are nonempty. The requirement to match the kernel pairing against every pair of test vectors fixes the operator.",
+      "quantifiers": "The deleted kernel is formed for the chosen cut on the scaled half-window and must represent an operator against all test pairs.",
+      "scope_and_credit": "The reference kernel comes from the written answer to the original issue. The frozen problem starts with this kernel on the half-window.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rectangle uses open intervals. Restriction on input and extension by zero on output add only zero singular values.",
+      "clause": "oriented-corner",
+      "conclusion": "The reference cut is at the center-side length. The normalized corner has short output and long input with the same phase as the right-output block.",
+      "definitions": "Translation of the right output and reflection of the left input produce the sum of distances in the normalized inverse kernel. The short-output branch uses the finite long side.",
+      "dependencies": "The model and cut paragraphs supply the full-line extension and the unitary changes to Lebesgue distances from the cut.",
+      "hypotheses": "The unit real part in the denominator and the finite positive lengths come from the scaled kernel and chosen geometry.",
+      "nonvacuity": "The interval lengths are both positive, and the inverse kernel has a denominator with real part one throughout the rectangle.",
+      "quantifiers": "For each permissible edge the target asks for both zero-extended bounded operators with the stated kernel pairings.",
+      "scope_and_credit": "The normalized rectangular corner is the operator named in the opening paragraph of the original issue, specialized to the actual endpoint geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The actual edge gives positive side lengths. The general identity in the written proof also gives zero cost when one side vanishes.",
+      "clause": "full-trace-norm",
+      "conclusion": "The exact equality multiplies the full trace norm of the unscaled corner by four divided by the scale. Both adjoint blocks contribute equally.",
+      "definitions": "The bounded supremum of finite sums of absolute entries over two orthonormal families is the full trace norm, given by the sum of all singular values.",
+      "dependencies": "The written proof supplies trace class for the rectangular corner, the two adjoint blocks and the trace of the square root of their squared block operator.",
+      "hypotheses": "The kernel witnesses use the same pair of lengths and cut, and the trace-class conjuncts justify the use of the finite norm.",
+      "nonvacuity": "The empty orthonormal families contribute zero to the set of sums. The trace-class conditions make its real supremum applicable to both operators.",
+      "quantifiers": "The target requires a represented deletion and a represented corner at each eligible edge, with trace class for both operators.",
+      "scope_and_credit": "This exact coefficient answers the endpoint normalization item. The later endpoint asymptotic and the thin first-edge example are applications in the written answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "275633755b54b990810a2f6af8ebe5dc06f4b8acbc0355f80a257cb9b0678ea9",
+  "repository": "lean4human/L4H-20261212-090555-9A86-TraceNormNormalizationAtAnAppendixHEndpointCut",
+  "reviewer_operation": "site-review-43PN-a8hW5ZY8QrhpHH3a1DCXU8IG78jwAcDXH6PJq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original issue requests the exact full trace-norm normalization at the actual endpoint edge. The written answer gives the reference kernel and the grid construction for either depth floor. The target requires the edge witness and its two physical lengths, keeps the orientation of the normalized corner, requires both trace-class representations and states the equality. The covariance calculation supplies the stated reference kernel, while the subsequent endpoint asymptotic uses the exact normalization.",
+  "source_digest": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4",
+  "target_id": "proposition"
+}
