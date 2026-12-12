@@ -24,6 +24,30 @@
           "value": "它确定有限窗口构造所选端点格边上两个互为伴随的块产生的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold allows equality at the selected edge and requires strict inequality at the next edge. All rectangle endpoints are omitted and have zero measure.",
+        "correspondence": {
+          "conclusion": "The combined full trace norm of the two blocks removed at the actual endpoint edge equals four divided by the scale times the full trace norm of the normalized rectangular corner.",
+          "correspondence": "The edge geometry places the cut at the length of the center side. Translation and reflection give the sum in the corner denominator. Hermitian symmetry gives the adjoint block.",
+          "definitions": "The frozen operators use complex Lebesgue square integrable functions. Open rectangles specify the zero-extended kernels and the corner has short output and long input.",
+          "hypotheses": "The scale is sufficiently large, the mesh parameter is positive and at most one, and either depth convention may determine the ordinary edges.",
+          "reviewer": "site-review-43PN-a8hW5ZY8QrhpHH3a1DCXU8IG78jwAcDXH6PJq0",
+          "scope": "The exact normalization is the mathematical request in the third checklist item. The first two items ask for rectangular asymptotic laws and a limit with their own source coordinates.",
+          "source_statement": "The opening paragraph and third checklist item of the original issue specify the corner, the full trace-norm factor and the request to verify it at the actual Appendix H endpoint cut."
+        },
+        "dependencies": "The written proof supplies the scaled kernel, its identification on the half-window and the adjoint block calculation. The target uses Mathlib and defines its kernel pairing and full trace norm.",
+        "domains": "The scale and mesh are real, the depth and edge index are natural, and the operators act on complex Lebesgue square integrable functions on the real line.",
+        "evidence": {
+          "audit_sha256": "e2e4702896b97db0208c2c540c7148a653567fafd3870cd56375447b7a6650be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "275633755b54b990810a2f6af8ebe5dc06f4b8acbc0355f80a257cb9b0678ea9"
+        },
+        "nonvacuity": "For large scale the first edge is above the threshold and the last is below it under both floors. Both sides of the selected cut are positive.",
+        "preparer": "site-publication-a0c48ff149eb65386e022534c27dd68a40cf9174",
+        "reviewer": "site-review-43PN-a8hW5ZY8QrhpHH3a1DCXU8IG78jwAcDXH6PJq0",
+        "source_sha256": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4",
+        "target_digest": "5b302bcf64522519fe6de122ce67b0cccafd0ca5f567f3d438af94aefd8838c9"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "a0c48ff149eb65386e022534c27dd68a40cf9174",
         "sha256": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b302bcf64522519fe6de122ce67b0cccafd0ca5f567f3d438af94aefd8838c9"
     }
   }
