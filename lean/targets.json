@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-090555-9A86-TraceNormNormalizationAtAnAppendixHEndpointCut",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Verify that the selected endpoint cut, at $t=M$, has full trace-norm cost $(4/A)\\|C_{1,m,M}\\|_1$, where $C_{1,m,M}$ has kernel $[1-i(u+v)]^{-1}$ on $(0,m)\\times(0,M)$. Here the cost is the full trace norm of the two deleted off-diagonal blocks.",
+          "title": "Full trace-norm normalization at an Appendix H endpoint cut",
+          "value": "It fixes the factor from the two adjoint blocks at the endpoint edge used by the finite-window construction."
+        },
+        "zh": {
+          "statement": "验证在 $t=M$ 的这一端点切割的完整迹范数代价为 $(4/A)\\|C_{1,m,M}\\|_1$，其中 $C_{1,m,M}$ 在 $(0,m)\\times(0,M)$ 上的核为 $[1-i(u+v)]^{-1}$。代价指删除的两个非对角块合在一起的完整迹范数。",
+          "title": "附录 H 实际端点切割的完整迹范数归一化",
+          "value": "它确定有限窗口构造所选端点格边上两个互为伴随的块产生的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "loning"
+        ],
+        "locator": "Third checklist item, the mathematical verification at an actual Appendix H endpoint cut. 核对清单第三项，在附录 H 的实际端点切割处验证归一化。",
+        "path": "README.md",
+        "prior_credit": "loning supplied the subsequent written proof in the same issue thread. True cell-edge cuts in Omega Unification Appendix H, from the scaling of the reference kernel through the endpoint discard estimate. loning 在同一议题的后续评论中给出了书面证明。欧米伽统一附录 H 的实际格边切割一节，从参考核的坐标缩放到实际端点舍弃边的估计。",
+        "revision": "a0c48ff149eb65386e022534c27dd68a40cf9174",
+        "sha256": "be9a1cb05599cac1b51339c8ca07baf0c843143107ac5ed264b09d1f6bc9c7e4"
+      },
+      "state": "preparing",
+      "target_digest": "5b302bcf64522519fe6de122ce67b0cccafd0ca5f567f3d438af94aefd8838c9"
+    }
+  }
 }
